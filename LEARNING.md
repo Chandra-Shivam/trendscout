@@ -6,3 +6,17 @@
 - `pip install -e ".[dev]"` = editable install plus dev extras; code changes apply without reinstalling.
 - `src/` layout = tests import the installed package, not loose files, which catches packaging bugs early.
 - pytest finds `test_*.py` files and `test_*` functions; a plain `assert` is the check.
+- `pyproject.toml` is the source of truth; a locked `requirements.txt` is generated from it for Docker later.
+
+## Infrastructure as code: Bicep + azd (Stage 0)
+- Declarative: describe the desired state; Azure Resource Manager works out create/update.
+- Bicep vs Terraform: Bicep is Azure-only with no state file (Azure is the state); Terraform is multi-cloud with a `.tfstate` to protect.
+- Scopes: subscription → resource group → resources. A file has one `targetScope`; a `module` with `scope: rg` deploys one level down.
+- Resource type string `Namespace/type@apiVersion`: the API version decides which properties exist. Find it via VS Code autocomplete or the Azure resource reference.
+- Incremental mode: renaming = new resource + orphaned old one. `azd down` only deletes what the latest deployment tracks.
+- Idempotent: running `azd provision` twice changes nothing the second time.
+- Globally unique names (Key Vault, Storage) use `uniqueString(subscription().id, env)`: stable per subscription, different across subscriptions.
+- Parameters flow: `azd env` value → `main.parameters.json` → `param` in `main.bicep` → module `params`. A missing value makes azd prompt and save it in `.azure/<env>/config.json`.
+- Outputs flow back into `.azure/<env>/.env` (gitignored).
+- Control plane vs data plane: Owner manages the storage account but needs a data role to read blobs. `DefaultAzureCredential` = managed identity in Azure, your login locally.
+- A budget is an alert, not a cap; cost data lags 8–24 h.

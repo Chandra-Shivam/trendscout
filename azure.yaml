@@ -1,0 +1,6 @@
+
+name: trendscout
+infra:
+  provider: bicep
+  path: infra
+  module: main

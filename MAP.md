@@ -15,13 +15,18 @@ flowchart LR
   MCP --> BLOB[(⬜ Blob Storage)]
 
   subgraph Azure platform - Stage 0
-    KV[⬜ Key Vault]
-    AI[⬜ App Insights + Log Analytics]
-    ST[⬜ Storage account]
-    BUD[⬜ Budget alert]
+    KV[✅ Key Vault]
+    AI[✅ App Insights + Log Analytics]
+    ST[✅ Storage account]
+    BUD[✅ Budget alert]
   end
 ```
 
 | Box | Code | Input → Output |
 |---|---|---|
 | Naming convention | `src/trendscout/naming.py` | kind, project, env → resource name |
+| Resource group | `infra/main.bicep` (subscription scope) | env name, location → `rg-trendscout-<env>` |
+| Platform resources | `infra/resources.bicep` (module, RG scope) | env, location, tags, budget email → KV, Storage, Log Analytics, App Insights, budget |
+| azd wiring | `azure.yaml`, `infra/main.parameters.json` | azd env values → Bicep params; Bicep outputs → `.azure/<env>/.env` |
+
+Naming: RG-unique resources use `<abbr>-trendscout-<env>`; globally unique ones (Key Vault, Storage) use `<abbr><token>` where `token = uniqueString(subscription().id, env)`.
