@@ -10,6 +10,9 @@
     },
     "budgetEmail": {
         "value": "${BUDGET_EMAIL}"
+    },
+    "principalId": {
+      "value": "${AZURE_PRINCIPAL_ID}"
     }
   }
 }

@@ -19,6 +19,7 @@ flowchart LR
     AI[✅ App Insights + Log Analytics]
     ST[✅ Storage account]
     BUD[✅ Budget alert]
+    AIF[✅ Foundry + gpt-5-mini]
   end
 ```
 
@@ -27,6 +28,8 @@ flowchart LR
 | Naming convention | `src/trendscout/naming.py` | kind, project, env → resource name |
 | Resource group | `infra/main.bicep` (subscription scope) | env name, location → `rg-trendscout-<env>` |
 | Platform resources | `infra/resources.bicep` (module, RG scope) | env, location, tags, budget email → KV, Storage, Log Analytics, App Insights, budget |
+| Foundry + model | `infra/resources.bicep` (`aif-<token>`, deployment `gpt-5-mini`, role for the deployer) | Entra token → Responses API at `<endpoint>/openai/v1/` |
+| Raw tool-calling loop (prototype) | `notebooks/01_tool_calling.ipynb` (`run_agent`, `execute_tool`) | question → model ⇄ tools loop → grounded answer |
 | azd wiring | `azure.yaml`, `infra/main.parameters.json` | azd env values → Bicep params; Bicep outputs → `.azure/<env>/.env` |
 
 Naming: RG-unique resources use `<abbr>-trendscout-<env>`; globally unique ones (Key Vault, Storage) use `<abbr><token>` where `token = uniqueString(subscription().id, env)`.
