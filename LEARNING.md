@@ -31,4 +31,16 @@
 - A buggy tool doesn't crash the agent, it makes it confidently wrong → unit-test tools separately (instant, free, deterministic) from model behaviour (evals).
 - Tools define what the agent *can* do; `instructions` define what it *should* do. Without instructions the model offered capabilities it didn't have (websites, delivery). Specific rules beat vague ones.
 - Reasoning models (gpt-5-mini) bill hidden `reasoning_tokens`; tune `reasoning.effort` per task.
-- Auth: `OpenAI(base_url=<endpoint>/openai/v1/, api_key=token_provider)` with `DefaultAzureCredential`; no API keys (`disableLocalAuth`). Needs the "Cognitive Services OpenAI User" data-plane role.
+- Auth (Stage 1): `OpenAI(base_url=<endpoint>/openai/v1/, api_key=token_provider)` with `DefaultAzureCredential`; no API keys (`disableLocalAuth`). Needs the "Cognitive Services OpenAI User" data-plane role.
+
+## MCP: building a server (Stage 2A)
+- MCP = a standard protocol between agents (clients) and tools (servers). Write tools once; any MCP client (Claude Code, Inspector, my agent) can discover and call them. M×N integrations become M+N.
+- A server offers **tools** (model decides to call), **resources** (app reads, like files) and **prompts** (user picks templates).
+- Transports: **stdio** (client starts the server as a child process; local) vs **Streamable HTTP** (server runs as a web service at `/mcp`; deployed).
+- MCP SDK 2.x: `MCPServer` + `@mcp.tool()`. The schema is generated from type hints (types), defaults (optional vs required) and the docstring (description). `Annotated[T, Field(description=...)]` adds per-parameter descriptions.
+- Arguments are validated by pydantic before my code runs (invalid id → protocol error).
+- Optional = a default in the `def`. `= None` inside a *call* always passes None (silently ignored the price filter).
+- A list return is wrapped as `structured_content = {"result": [...]}` (structured content must be an object). A plain `dict` return has no schema → text only; use a typed model for structured output.
+- Layering: `catalog.py` (logic, no MCP) vs `server.py` (MCP adapter), like service vs controller. Test both: unit tests on logic, `await mcp.call_tool(...)` tests on the adapter.
+- `async def` / `await` = C# `async Task` / `await`. pytest needs `pytest-asyncio` (`asyncio_mode = "auto"`).
+- A stdio server run directly in a terminal just waits on stdin; it needs a client (MCP Inspector: `npx @modelcontextprotocol/inspector <command>`).

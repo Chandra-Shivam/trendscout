@@ -34,3 +34,8 @@
 | `for i in range(n):` | `for (int i = 0; i < n; i++)` | `for turn in range(max_turns):` |
 | `if not items:` (empty list is falsy) | `if (items.Count == 0)` | `if not calls: return ...` |
 | `json.dumps(obj)` | `JsonSerializer.Serialize(obj)` | `json.dumps(result)` |
+| `@decorator` above a `def` | attribute like `[HttpGet]` | `@mcp.tool()` |
+| `Annotated[T, Field(description=...)]` | parameter attribute `[Description("...")] T x` | `query: Annotated[str, Field(description="...")]` |
+| default in `def f(x: int \| None = None)` | optional parameter `int? x = null` | `max_price_inr: ... = None` |
+| `async def` / `await` | `async Task` / `await` | `result = await mcp.call_tool(...)` |
+| `python -m package` (runs `__main__.py`) | `dotnet run` on a project | `python -m mcp_catalog` |

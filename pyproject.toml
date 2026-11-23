@@ -11,17 +11,20 @@ dependencies = [
     "openai>=2",            # the OpenAI SDK, works with Azure via the /openai/v1/ endpoint
     "azure-identity>=1.19", # DefaultAzureCredential: Entra login, no keys
     "python-dotenv>=1",     # loads .env into environment variables
+    "mcp>=2",
 ]
 
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8", "ipykernel"]
+dev = ["pytest>=8", "ruff>=0.8", "ipykernel", "pytest-asyncio>=0.24"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100
