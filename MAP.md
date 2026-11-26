@@ -31,6 +31,7 @@ flowchart LR
 | Foundry + model | `infra/resources.bicep` (`aif-<token>`, deployment `gpt-5-mini`, role for the deployer) | Entra token → Responses API at `<endpoint>/openai/v1/` |
 | Raw tool-calling loop (prototype) | `notebooks/01_tool_calling.ipynb` (`run_agent`, `execute_tool`) | question → model ⇄ tools loop → grounded answer |
 | Catalogue logic | `src/mcp_catalog/catalog.py` (`search_products`, `get_product`) | query, max price / id → products (fake list now; AI Search in 2D) |
+| Catalogue prep | `src/trendscout/prep.py` (`fix_row`, `load_products`, `price_inr`) | `styles.csv` + image ids → clean product dicts; id + articleType → deterministic `price_inr` |
 | MCP server | `src/mcp_catalog/server.py`, run with `python -m mcp_catalog` (stdio) | MCP `tools/list`, `tools/call` → generated schemas, validated calls |
 | azd wiring | `azure.yaml`, `infra/main.parameters.json` | azd env values → Bicep params; Bicep outputs → `.azure/<env>/.env` |
 

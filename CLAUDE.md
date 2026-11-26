@@ -10,6 +10,7 @@ Stages that don't exist yet are marked with the stage that adds them.
 - Lint: `ruff check . && ruff format --check .`
 - Test: `pytest`
 - Evals: `python -m evals.run` (Stage 7; writes a row to `EXPERIMENTS.md`)
+- Prepare catalogue data: `python -m trendscout.prep` (writes `data/catalog.jsonl`)
 - MCP server: `python -m mcp_catalog` (Stage 2)
 - API: `uvicorn api.main:app --reload` (Stage 8)
 - Azure: `azd up` (create/deploy) · `azd down --purge` (delete everything)

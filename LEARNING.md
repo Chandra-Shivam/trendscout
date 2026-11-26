@@ -44,3 +44,13 @@
 - Layering: `catalog.py` (logic, no MCP) vs `server.py` (MCP adapter), like service vs controller. Test both: unit tests on logic, `await mcp.call_tool(...)` tests on the adapter.
 - `async def` / `await` = C# `async Task` / `await`. pytest needs `pytest-asyncio` (`asyncio_mode = "auto"`).
 - A stdio server run directly in a terminal just waits on stdin; it needs a client (MCP Inspector: `npx @modelcontextprotocol/inspector <command>`).
+
+## Data preparation (Stage 2B)
+- Explore before you transform: count rows, fields per row, ids vs files, duplicates, empty values. Every surprise becomes a prep rule (see `DATA.md`).
+- `csv.reader` only handles commas inside **quotes**; unquoted commas create extra fields. Fix only when the broken column is known (here always the last).
+- Silent bugs are the dangerous ones (`", ".join`, `"Scoks"` falling back to a default, `is` vs `==`). Assert invariants instead of single examples; a test you have never seen fail proves nothing.
+- Determinism: seed every random step (`random.Random(seed)`). Python's built-in `hash()` of a string changes per run, so never use it for stored values.
+- A simple random sample keeps population proportions (≈70:30 here) on its own; stratified sampling guarantees rare groups.
+- Raw → typed contract (`to_catalog_item`): snake_case names, ints, empty → `None`. Downstream code (AI Search, MCP tools) depends on this shape.
+- JSONL = one JSON object per line: streamable, appendable, standard for pipelines and eval sets.
+- A content hash (`shasum`) is a cheap data-version check: any byte change gives a new hash.
