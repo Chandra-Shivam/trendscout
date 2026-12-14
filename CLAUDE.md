@@ -26,6 +26,7 @@ Stages that don't exist yet are marked with the stage that adds them.
 - Flag any change that adds an always-on cost before making it.
 
 ## Project files (keep them updated)
+- `README.md`: public front page; update the Progress table and Quick start at the end of each stage.
 - `MAP.md`: architecture boxes; update when a component is added or changed.
 - `LEARNING.md`: one concept card per new concept.
 - `SYNTAX.md`: one line per new Python syntax: Python | C# | example.
