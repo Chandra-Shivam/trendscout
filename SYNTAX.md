@@ -70,3 +70,6 @@
 | `[p for p in items if cond]` (filter) | `items.Where(p => cond).ToList()` | `[p for p in products if p["masterCategory"] in KEEP]` |
 | `rng.sample(items, n)` | `items.OrderBy(_ => rng.Next()).Take(n)` | `random.Random(42).sample(kept, 5000)` |
 | `_name` (leading underscore) | `private` by convention only | `def _p(id_, category):` |
+| `a & b` / `a \| b` (set intersect / union) | `a.Intersect(b)` / `a.Union(b)` | `csv_ids & image_ids` |
+| `set(items)` (type constructor, not a method) | `new HashSet<T>(items)` | `set(["1", "1", "2"])` → `{"1", "2"}` |
+| `set()` = empty set; `{}` = empty **dict** | `new HashSet<T>()` vs `new Dictionary<K,V>()` | `seen = set()` |
