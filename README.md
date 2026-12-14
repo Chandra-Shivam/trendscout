@@ -81,3 +81,7 @@ notebooks/        learning notebooks, one per stage
 ## Data
 
 This project uses [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) by Param Aggarwal. Images are downloaded by script and never committed. Prices are synthetic. It's for non-commercial portfolio use only; see [DATA.md](DATA.md).
+
+## License
+
+Code: [MIT](LICENSE). The MIT licence covers this repo's code only, not the dataset or its images, which keep their own terms (see [DATA.md](DATA.md)).

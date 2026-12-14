@@ -7,6 +7,7 @@ name = "trendscout"
 version = "0.1.0"
 description = "Multi-agent fashion trend platform on Azure"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
     "openai>=2",            # the OpenAI SDK, works with Azure via the /openai/v1/ endpoint
     "azure-identity>=1.19", # DefaultAzureCredential: Entra login, no keys
